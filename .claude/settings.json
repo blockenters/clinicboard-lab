@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/block-rrn.mjs\""
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "deny": [
+      "Read(/data/seed/**)",
+      "Read(/backend/var/**)",
+      "Edit(/data/seed/**)",
+      "Edit(/backend/var/**)",
+
+      "Bash(git show)",
+      "Bash(git show *)",
+      "Bash(git --no-pager show *)",
+      "Bash(git -C * show *)",
+      "Bash(git cat-file *)",
+      "Bash(git --no-pager cat-file *)",
+      "Bash(git -C * cat-file *)",
+
+      "Edit(/.claude/settings.json)",
+      "Edit(/.claude/settings.local.json)",
+      "Edit(~/.claude/settings.json)",
+      "Edit(~/.claude/settings.local.json)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": true,
+    "allowUnsandboxedCommands": false,
+    "excludedCommands": [],
+    "filesystem": {
+      "denyRead": [
+        "./data/seed",
+        "./backend/var"
+      ],
+      "denyWrite": [
+        "./data/seed",
+        "./backend/var",
+        "./.claude/settings.json",
+        "./.claude/settings.local.json",
+        "~/.claude/settings.json",
+        "~/.claude/settings.local.json"
+      ]
+    },
+    "network": {
+      "allowLocalBinding": true
+    }
+  }
+}

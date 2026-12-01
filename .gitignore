@@ -1,0 +1,18 @@
+node_modules/
+dist/
+coverage/
+reports/
+.stryker-tmp/
+.DS_Store
+*.local
+.env
+# 실습하면서 바뀌는 데이터. 처음 상태는 data/seed에 있다
+backend/var/
+# 내부용 파일
+scripts/_*
+_*.md
+_chapters/
+# Claude Code가 만드는 작업 사본
+.claude/worktrees/
+# 시드 원본은 저장소에 올리지 않는다
+data/seed/
