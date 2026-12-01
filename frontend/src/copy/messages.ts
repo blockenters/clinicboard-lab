@@ -49,7 +49,7 @@ const byCode: Record<string, string> = {
   NOT_VERIFIED: '입력한 정보와 맞는 예약을 찾지 못했습니다. 이름, 생년월일, 전화번호를 확인해 주세요.',
   SLOT_TAKEN: '방금 다른 예약이 들어온 시간입니다. 다른 시간을 골라 주세요.',
   PAST_TIME: '지난 시간으로는 옮길 수 없습니다.',
-  SAME_DAY_CHANGE: '진료 당일에는 앱에서 예약 시간을 바꿀 수 없습니다. 의원으로 전화해 주세요.',
+  SAME_DAY_CHANGE: '진료 당일에는 예약 시간을 바꿀 수 없습니다. 바꾸시려면 의원에 전화해 주세요.',
 }
 
 export function errorMessage(code: string, serverMessage: string): string {
