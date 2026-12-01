@@ -70,7 +70,7 @@ export function checkReschedule(input: RescheduleInput): void {
   }
   // 진료일이 오늘인 예약은 환자가 옮기지 못한다(어느 날로 옮기든). 직원은 전화를 받고 대신 옮길 수 있다.
   if (actor !== '직원' && daysBetween(now, toDate(appointment.date, '00:00')) === 0) {
-    throw new AppError(422, 'SAME_DAY_CHANGE', '진료 당일에는 예약을 바꿀 수 없습니다. 의원에 전화해 주세요.')
+    throw new AppError(422, 'SAME_DAY_CHANGE', '진료 당일에는 앱에서 예약 시간을 바꿀 수 없습니다. 의원으로 전화해 주세요.')
   }
   if (
     target.doctorId === appointment.doctorId &&
